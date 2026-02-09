@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Irhu 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --pink:#ff4f8b;
+  --dark:#2a0014;
+  --choco:#4b1f0e;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', system-ui;
+}
+
+body{
+  background:
+    radial-gradient(circle at top, #ff7aa8, var(--dark));
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:white;
+}
+
+h1{
+  margin-bottom:20px;
+  font-size:1.8rem;
+  text-shadow:0 0 15px rgba(255,255,255,0.4);
+}
+
+/* ===== Chocolate Wrapper ===== */
+.wrapper{
+  width:280px;
+  height:150px;
+  background:linear-gradient(135deg,#ffb6c1,#ff5f9e);
+  border-radius:16px;
+  position:relative;
+  cursor:pointer;
+  box-shadow:0 20px 40px rgba(0,0,0,0.4);
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+.wrapper span{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  letter-spacing:1px;
+}
+
+.wrapper::after{
+  content:"Tap gently 💗";
+  position:absolute;
+  bottom:-32px;
+  width:100%;
+  text-align:center;
+  font-size:13px;
+  opacity:0.8;
+}
+
+/* ===== Chocolate Pieces ===== */
+.chocolate{
+  display:none;
+  margin-top:30px;
+  display:grid;
+  grid-template-columns:repeat(5,52px);
+  gap:12px;
+  justify-content:center;
+}
+
+.piece{
+  width:52px;
+  height:52px;
+  background:
+    linear-gradient(145deg,#6b2a12,#3a1407);
+  border-radius:10px;
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,0.15),
+    inset 0 -4px 6px rgba(0,0,0,0.6),
+    0 10px 18px rgba(0,0,0,0.5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:9px;
+  text-align:center;
+  padding:4px;
+  opacity:0;
+  transform:scale(0.3) translateY(30px);
+  transition:
+    transform 0.8s cubic-bezier(.2,.8,.2,1),
+    opacity 0.8s;
+}
+
+/* ===== Final Chocolate ===== */
+.final{
+  display:none;
+  margin:30px auto;
+  width:280px;
+  height:150px;
+  background:
+    linear-gradient(145deg,#6b2a12,#2a0d04);
+  border-radius:18px;
+  box-shadow:
+    inset 0 3px 6px rgba(255,255,255,0.15),
+    0 30px 60px rgba(0,0,0,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  text-align:center;
+  padding:20px;
+  animation:merge 1.2s ease forwards;
+}
+
+@keyframes merge{
+  from{transform:scale(0.4);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* ===== Confetti + Hearts ===== */
+.confetti,.heart{
+  position:fixed;
+  pointer-events:none;
+}
+
+.confetti{
+  width:8px;
+  height:8px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(100vh) rotate(360deg)}
+}
+
+.heart{
+  font-size:16px;
+  animation:floatUp 3s ease-out forwards;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-120px);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div align="center">
+  <h1>For My Irhu 💗</h1>
+
+  <div class="wrapper" onclick="unwrap()">
+    <span>Unwrap with love 🍫</span>
+  </div>
+
+  <div class="chocolate" id="choco">
+    <div class="piece">Your Smile</div>
+    <div class="piece">Your Eyes</div>
+    <div class="piece">Your Calm</div>
+    <div class="piece">Your Kindness</div>
+    <div class="piece">Your Voice</div>
+    <div class="piece">Your Care</div>
+    <div class="piece">Your Soul</div>
+    <div class="piece">Your Warmth</div>
+    <div class="piece">Your Magic</div>
+    <div class="piece">Always You</div>
+  </div>
+
+  <div class="final" id="final">
+    One perfect chocolate 🍫<br>
+    made of everything I adore about you 💗
+  </div>
+</div>
+
+<script>
+function unwrap(){
+  document.querySelector('.wrapper').style.opacity=0;
+  setTimeout(()=>document.querySelector('.wrapper').remove(),600);
+
+  const pieces=document.querySelectorAll('.piece');
+  document.getElementById('choco').style.display="grid";
+
+  pieces.forEach((p,i)=>{
+    setTimeout(()=>{
+      p.style.opacity=1;
+      p.style.transform="scale(1) translateY(0)";
+      heart(p.getBoundingClientRect().left,p.getBoundingClientRect().top);
+    }, i*250);
+  });
+
+  setTimeout(()=>{
+    document.getElementById('choco').style.display="none";
+    document.getElementById('final').style.display="flex";
+    confetti();
+  }, 3800);
+}
+
+function confetti(){
+  for(let i=0;i<90;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.top="-10px";
+    c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+    c.style.animationDuration=2+Math.random()*3+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+
+function heart(x,y){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💗";
+  h.style.left=x+"px";
+  h.style.top=y+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),3000);
+}
+</script>
+
+</body>
+</html>
